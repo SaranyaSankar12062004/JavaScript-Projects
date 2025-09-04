@@ -1,0 +1,39 @@
+var obj1={a:5, b:2, c:7, d:8}
+var obj2={a:4, b:1, c:9, d:6}
+var op1=0
+var op2=0
+var obj3={}
+var obj4={}
+
+op1=5+2+7+8
+op2=5-4+2-1+7-9+8-6
+obj3={a:5} = {a:5, b:2} = {a:5,b:2,c:7} = {a:5,b:2,c:7,d:8}
+obj4={a:5+4} = {a:9,b:2+1} = {a:9,b:3,c:7+9} = {a;9,b:3,c:16,d:8+6}
+
+
+op1=obj1.a + obj1.b + obj1.c + obj1.d
+op1=obj1['a'] + obj1['b'] + obj1['c'] + obj1['d']
+
+op2= obj1.a-obj2.a + obj1.b-obj2.b + obj1.c-obj2.c + obj1.d-obj2.d
+op2= obj1['a']-obj2['a'] + obj1['b']-obj2['b'] + obj1['c']-obj2['c'] + obj1['d']-obj2['d']
+
+obj3={}
+obj3.a=obj1.a
+obj3.b=obj1.b
+obj3.c=obj1.c
+obj3.d=obj1.d
+for(var attributename in obj3){
+    console.log(attributename)
+    console.log(obj3[attributename])
+}
+
+obj4={
+obj4.a={obj1.a+obj2.a}
+obj4.b={obj1.b+obj2.b}
+obj4.c={obj1.c+obj2.c}
+obj4.d={obj1.d+obj2.d}
+}
+for(var attributename in obj4){
+    console.log(attributename)
+    console.log(obj4[attributename])
+}

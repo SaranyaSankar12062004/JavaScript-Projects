@@ -1,0 +1,12 @@
+obj1={a:5, b:3, c:{d:6}}
+obj2={e:7, f:{g:{h:9}}, i:2}
+op1=0
+op2=0
+obj3={}
+obj4={}
+
+
+op1=obj1.a + obj1.b + obj1.c.d
+op2=obj2.e - obj2.f.g.h + obj2.c.d - obj2.i
+obj3={x:obj2.f.g.h, y:obj1.c.d}
+obj4={i:obj1.a + obj1.b + obj1.c.d, j:obj2.e + obj2.f.g.h + obj2.i}

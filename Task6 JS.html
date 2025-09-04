@@ -1,0 +1,112 @@
+Array
+var arr = [3,5,7,1,2]                             undefined
+arr                                               [3, 5, 7, 1, 2]
+arr[0]                                            3
+arr[3]                                            1
+arr[4] = 6              Update                    6
+arr                                               [3, 5, 7, 1, 6]
+
+Array Functions
+1.Push
+var Saranya = []                                  undefined
+Saranya.push(7)                                   1
+Saranya.push(5,3,2,1)                             5
+Saranya                                           [7, 5, 3, 2, 1]
+
+2.Pop
+Saranya.pop()                                     1
+Saranya                                           [7, 5, 3, 2]
+Saranya.pop()                                     2
+Saranya                                           [7, 5, 3]
+Saranya.pop(1)                                    3
+Saranya                                           [7, 5]
+
+3.Unshift
+Saranya.unshift(3)                                3
+Saranya                                           [3, 7, 5]
+Saranya.unshift(1,2,6)                            6
+Saranya                                           [1, 2, 6, 3, 7, 5]
+
+4.Shift
+Saranya.shift()                                   1
+Saranya                                           [2, 6, 3, 7, 5]
+Saranya.shift(4)                                  2
+Saranya                                           [6, 3, 7, 5]
+
+5.Slice
+ShopBasket = ['Vanila','Strawberry','Choclate','Butterscratch','Blackcurant','Mango']
+                                                  ['Vanila', 'Strawberry', 'Choclate', 'Butterscratch', 'Blackcurant', 'Mango']
+myBasket = []                                     []
+myBasket = ShopBasket.slice(1,2)                  ['Strawberry']
+myBasket                                          ['Strawberry']
+ShopBasket                                        ['Vanila', 'Strawberry', 'Choclate', 'Butterscratch', 'Blackcurant', 'Mango']
+myBasket = ShopBasket.slice(3,5)                  ['Butterscratch', 'Blackcurant']
+myBasket                                          ['Butterscratch', 'Blackcurant']
+ShopBasket                                        ['Vanila', 'Strawberry', 'Choclate', 'Butterscratch', 'Blackcurant', 'Mango']
+
+6.Splice
+Bag = ['Onion','Tomato','Ladyfinger','Beans','Potato','Brinjal','Carrot','Beetroot','Mango','Califlower']
+                                                  ['Onion', 'Tomato', 'Ladyfinger', 'Beans', 'Potato', 'Brinjal', 'Carrot', 'Beetroot', 'Mango', 'Califlower']
+Bag.splice(4,1)                                   ['Potato']
+Bag                                               ['Onion', 'Tomato', 'Ladyfinger', 'Beans', 'Brinjal', 'Carrot', 'Beetroot', 'Mango', 'Califlower']
+Bag.splice(8)                                     ['Califlower']
+Bag                                               ['Onion', 'Tomato', 'Ladyfinger', 'Beans', 'Brinjal', 'Carrot', 'Beetroot', 'Mango']
+Bag.splice(6)                                     ['Beetroot', 'Mango']
+Bag                                               ['Onion', 'Tomato', 'Ladyfinger', 'Beans', 'Brinjal', 'Carrot']
+Bag.splice(4,1,'Beetroot')                        ['Brinjal']
+Bag                                               ['Onion', 'Tomato', 'Ladyfinger', 'Beans', 'Beetroot', 'Carrot']
+Bag.splice(3,0,'Drumstrick')                      []
+Bag                                               ['Onion', 'Tomato', 'Ladyfinger', 'Drumstrick', 'Beans', 'Beetroot', 'Carrot']
+Bag.splice(5)                                     ['Beetroot', 'Carrot']
+Bag                                               ['Onion', 'Tomato', 'Ladyfinger', 'Drumstrick', 'Beans']
+
+Task
+
+arr = [2,7,9,4]
+brr = [6,3,8,5]
+op1=0;
+op2=0;
+crr = []
+drr = []
+
+op1 => 2+7+9+4
+op2 => 2+6-7+3+9-8+5+4
+crr => [] => [2] => [2,9] => [2,9,4,5] => [2,9,4,5,3,7,6]
+drr => [] => [8] => [4,9,6,8] => [4,9,6] =>[9,6] => [9,3,6] => [9,3,8,7,6] => [9,4,6] => [9,6]
+
+Task Output
+arr = [2,7,9,4]                                   [2, 7, 9, 4]
+brr = [6,3,8,5]                                   [6, 3, 8, 5]
+
+op1 = arr[0]+arr[1]+arr[2]+arr[3]                 22
+op2 = arr[0] + brr[0] - arr[1] + brr[1] + arr[2] - brr[2] + brr[3] + arr[3]                       14
+
+crr = []                                          []
+crr.push(arr[0])                                  2
+crr                                               [2]
+crr.push(arr[2])                                  2
+crr                                               [2, 9]
+crr.push(arr[3],brr[3])                           4
+crr                                               [2, 9, 4, 5]
+crr.push(brr[1],arr[1],brr[0])                    7
+crr                                               [2, 9, 4, 5, 3, 7, 6]
+
+drr=[]                                            []
+drr.push(brr[2])                                  1
+drr                                               [8]
+drr.unshift(arr[3],arr[2],brr[0])                 5
+drr                                               [4,9,6,8]
+drr.pop()                                         8
+drr                                               [4, 9, 6]
+drr.shift()                                       4
+drr                                               [9, 6]
+drr.splice(1,0,3)                                 []
+drr                                               [9, 3, 6]
+drr.splice(2,0,brr[2])                            []
+drr                                               [9, 3, 8, 6]
+drr.splice(3,0,arr[1])                            []
+drr                                               [9, 3, 8, 7, 6]
+drr.splice(2,2)                                   [8, 7]
+drr                                               [9, 3, 6]
+drr.splice(1,1)                                   [3]
+drr                                               [9, 6]

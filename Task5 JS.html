@@ -1,0 +1,79 @@
+Cloning
+obj1={a:5,b:7}                                  {a:5,b:7}
+obj2={}                                         {}
+obj2=Object.assign({},obj1)                     {a:5,b:7}
+obj1                                            {a:5,b:7}
+obj2                                            {a:5,b:7}
+obj1.a=11;                                      11
+obj2.a=99;                                      99
+obj1                                            {a:11,b:7}
+obj2                                            {a;99,b:7}
+
+
+ShallowCloning
+obj1={a:1,b:{c:2}}                              {a:1,b:{c:2}}
+obj2={}                                         {}
+ShallowClone=Object.assign({},obj1)             {a:1,b:{c:2}}
+obj1                                            {a:1,b:{c:2}}
+ShallowClone                                    {a:1,b:{c:2}}
+ShallowClone.a=11;                              11
+obj1                                            {a:1,b:{c:2}}
+ShallowClone                                    {a:11,b:{c:2}}
+ShallowClone.b.c=22;                            22
+ShallowClone                                    {a:11,b:{c:22}}
+obj1                                            {a:1,b:{c:22}}
+
+
+DeepCloning
+obj1={a:3,b:5,c:7}                                   {a: 3, b: 5, c: 7}
+DeepClone=JSON.parse(JSON.stringify(obj1))           {a: 3, b: 5, c: 7}
+DeepClone.b=6                                        6
+DeepClone                                            {a: 3, b: 6, c: 7}
+obj1                                                 {a: 3, b: 5, c: 7}
+obj2=JSON.parse(JSON.stringify(obj1))                {a: 3, b: 5, c: 7}
+obj2                                                 {a: 3, b: 5, c: 7}
+DeepClone                                            {a: 3, b: 6, c: 7}
+obj2=JSON.parse(JSON.stringify(DeepClone))           {a: 3, b: 6, c: 7}
+obj2                                                 {a: 3, b: 6, c: 7}
+obj1                                                 {a: 3, b: 5, c: 7}
+
+swipe a variable
+a={}
+b={}
+c=a
+a=b
+b=c
+
+
+Object Functions
+
+Delete
+obj1={a:5,b:6}                                             {a: 5, b: 6}
+obj2={x:3,y:7}                                             {x: 3, y: 7}
+delete obj1.b                                              true
+obj1                                                       {a: 5}
+obj2                                                       {x: 3, y: 7}
+delete obj2.y                                              true
+obj2                                                       {x: 3}
+obj1.a=null                                                null
+obj1                                                       {a: null}
+
+Seal
+Person={ Name:"Saranya",Age:21,Gender:"Female"}            {Name: 'Saranya', Age: 21, Gender: 'Female'}
+Object.seal(Person)                                        {Name: 'Saranya', Age: 21, Gender: 'Female'}
+Object.isSealed(Person)                                    true
+Person                                                     {Name: 'Saranya', Age: 21, Gender: 'Female'}
+Person.Age=22                                              22
+Person.ID=5030                                             5030
+delete Person.Gender                                       false
+Person                                                     {Name: 'Saranya', Age: 22, Gender: 'Female'}
+
+Freeze
+Butterfly={Color:"Black", Wings:4, Eyes:2}                 {Color: 'Black', Wings: 4, Eyes: 2}
+Object.freeze(Butterfly)                                   {Color: 'Black', Wings: 4, Eyes: 2}
+Object.isFrozen(Butterfly)                                 true
+Butterfly                                                  {Color: 'Black', Wings: 4, Eyes: 2}
+Butterfly.Color="Blue"                                     'Blue'
+delete Butterfly.Eyes                                      false
+Butterfly.Ears=2                                            2
+Butterfly                                                  {Color: 'Black', Wings: 4, Eyes: 2}
